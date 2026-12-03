@@ -1,0 +1,78 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  
+<meta name="description"
+      content="{% block meta_description %}CjTechx - Portfolio of Chrisjun S. Sabote, an IT professional focused on web development, technical support, and digital solutions.{% endblock %}">
+
+<meta name="keywords"
+      content="CjTechx, Chrisjun Sabote, IT Professional, Django Developer, Python Developer, Web Development, Technical Support">
+
+<meta name="author" content="Chrisjun S. Sabote">
+
+<meta name="robots" content="index, follow">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CjTechx">
+<meta property="og:title"
+      content="{% block og_title %}CjTechx | Chrisjun S. Sabote{% endblock %}">
+<meta property="og:description"
+      content="{% block og_description %}Explore my professional portfolio, projects, technical skills, and experience.{% endblock %}">
+<meta property="og:url" content="{{ request.build_absolute_uri }}">
+<meta property="og:image"
+      content="{{ request.scheme }}://{{ request.get_host }}{% static 'images/og-image.png' %}">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="CjTechx | Chrisjun S. Sabote">
+<meta name="twitter:description"
+      content="Explore my professional portfolio, projects, technical skills, and experience.">
+
+    <title>{% block title %}CjTechx | Chrisjun S. Sabote{% endblock %}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+<link rel="icon" type="image/svg+xml"
+      href="{% static 'images/favicon.svg' %}">
+    {% block extra_css %}{% endblock %}
+</head>
+
+<body>
+
+    {% include "partials/navbar.html" %}
+
+    <main>
+        {% include "partials/messages.html" %}
+
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    {% include "partials/footer.html" %}
+
+    <button
+        id="backToTop"
+        class="back-to-top"
+        aria-label="Back to top"
+        title="Back to top"
+    >
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="{% static 'js/main.js' %}"></script>
+
+    {% block extra_js %}{% endblock %}
+
+</body>
+</html>

@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+{% block meta_description %}Explore the web development, software systems, and digital projects created by Chrisjun S. Sabote using modern technologies.{% endblock %}
+{% block og_title %}Projects and Portfolio | CjTechx{% endblock %}
+{% block title %}Projects | CjTechx{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-label">MY WORK</span>
+        <h1>Projects & <span>Case Studies</span></h1>
+        <p>Explore the digital solutions and projects I've worked on.</p>
+    </div>
+</section>
+
+<section class="projects-section section-padding">
+    <div class="container">
+
+        <div class="row g-4">
+            {% for project in projects %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="project-card">
+
+                        <a href="{{ project.get_absolute_url }}" class="project-image-link">
+                            {% if project.featured_image %}
+                                <img
+                                    src="{{ project.featured_image.url }}"
+                                    alt="{{ project.title }}"
+                                    class="project-card-image"
+                                >
+                            {% else %}
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-laptop-code"></i>
+                                </div>
+                            {% endif %}
+                        </a>
+
+                        <div class="project-card-content">
+                            <span class="project-category">{{ project.get_category_display }}</span>
+
+                            <h3>
+                                <a href="{{ project.get_absolute_url }}">
+                                    {{ project.title }}
+                                </a>
+                            </h3>
+
+                            <p>{{ project.short_description }}</p>
+
+                            <a href="{{ project.get_absolute_url }}" class="text-link">
+                                View Case Study <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <h3>No projects published yet</h3>
+                        <p>New projects will appear here soon.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        {% if is_paginated %}
+            <nav class="project-pagination mt-5" aria-label="Project pagination">
+                <ul class="pagination justify-content-center">
+
+                    {% if page_obj.has_previous %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.previous_page_number }}">
+                                <i class="fas fa-chevron-left"></i> Previous
+                            </a>
+                        </li>
+                    {% endif %}
+
+                    {% for number in paginator.page_range %}
+                        <li class="page-item {% if page_obj.number == number %}active{% endif %}">
+                            <a class="page-link" href="?page={{ number }}">{{ number }}</a>
+                        </li>
+                    {% endfor %}
+
+                    {% if page_obj.has_next %}
+                        <li class="page-item">
+                            <a class="page-link" href="?page={{ page_obj.next_page_number }}">
+                                Next <i class="fas fa-chevron-right"></i>
+                            </a>
+                        </li>
+                    {% endif %}
+
+                </ul>
+            </nav>
+        {% endif %}
+
+    </div>
+</section>
+
+{% endblock %}

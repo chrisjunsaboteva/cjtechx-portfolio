@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+
+{% block title %}500 - Server Error | CjTechx{% endblock %}
+
+{% block content %}
+<section class="error-section">
+    <div class="container text-center">
+        <span class="error-code">500</span>
+        <h1>Something Went Wrong</h1>
+        <p>
+            Our server encountered an unexpected error.
+            Please try again later.
+        </p>
+        <a href="{% url 'portfolio:home' %}" class="btn btn-primary">
+            <i class="fas fa-home me-2"></i>Back to Home
+        </a>
+    </div>
+</section>
+{% endblock %}

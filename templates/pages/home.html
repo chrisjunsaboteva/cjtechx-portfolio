@@ -1,0 +1,289 @@
+
+{% extends "base.html" %}
+{% load static %}
+{% block meta_description %}Welcome to CjTechx, the professional portfolio of Chrisjun S. Sabote. Explore web development, technical support, projects, and digital solutions.{% endblock %}
+{% block og_title %}CjTechx | Chrisjun S. Sabote - IT Professional{% endblock %}
+
+{% block title %}CjTechx | Chrisjun S. Sabote - IT Professional{% endblock %}
+
+{% block content %}
+
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center gy-5">
+
+            <div class="col-lg-7">
+                <span class="section-label">
+                    <span class="status-dot"></span>
+                    IT PROFESSIONAL & DIGITAL CREATOR
+                </span>
+
+                <h1 class="hero-title">
+                    I CREATE<br>
+                    DIGITAL <span>EXPERIENCES.</span>
+                </h1>
+
+                <p class="hero-description">
+                    {% if profile and profile.headline %}
+                        {{ profile.headline }}
+                    {% else %}
+                        I build practical digital solutions by combining technology,
+                        creativity, and problem-solving.
+                    {% endif %}
+                </p>
+
+                <div class="hero-actions">
+                    <a href="{% url 'portfolio:projects' %}" class="btn btn-primary primary-action">
+                        Explore My Work <i class="fas fa-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="{% url 'portfolio:contact' %}" class="btn btn-outline-secondary secondary-action">
+                        Get In Touch
+                    </a>
+                </div>
+
+                <div class="hero-meta">
+                    <span><i class="fas fa-code"></i> Web Development</span>
+                    <span><i class="fas fa-palette"></i> UI/UX & Design</span>
+                    <span><i class="fas fa-headset"></i> Technical Support</span>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="hero-visual">
+                    <div class="hero-image-frame">
+                        {% if profile and profile.profile_image %}
+                            <img
+                                src="{{ profile.profile_image.url }}"
+                                alt="{{ profile.full_name }}"
+                                class="hero-profile-image"
+                            >
+                        {% else %}
+                            <div class="hero-placeholder">
+                                <span>CJ</span>
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="floating-card floating-card-top">
+                        <i class="fas fa-laptop-code"></i>
+                        <div>
+                            <strong>Creative Developer</strong>
+                            <small>Building digital solutions</small>
+                        </div>
+                    </div>
+
+                    <div class="floating-card floating-card-bottom">
+                        <i class="fas fa-lightbulb"></i>
+                        <div>
+                            <strong>Always Learning</strong>
+                            <small>Growing through technology</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<!-- CJTECHX PORTFOLIO BANNER -->
+<section class="portfolio-banner-section">
+    <div class="container">
+        <img
+            src="{% static 'images/og-image.png' %}"
+            alt="CjTechx Portfolio - Chrisjun S. Sabote"
+            class="portfolio-banner-image"
+        >
+    </div>
+</section>
+<section class="intro-section section-padding">
+    <div class="container">
+        <div class="row align-items-center gy-4">
+
+            <div class="col-lg-5">
+                <span class="section-label">INTRODUCTION</span>
+                <h2 class="section-title">
+                    Technology with <span>purpose.</span>
+                </h2>
+            </div>
+
+            <div class="col-lg-7">
+                <p class="section-description">
+                    {% if profile and profile.short_bio %}
+                        {{ profile.short_bio }}
+                    {% else %}
+                        I'm Chrisjun S. Sabote, an Information Technology graduate
+                        interested in web development, technical support, and
+                        creating useful digital experiences.
+                    {% endif %}
+                </p>
+
+                <a href="{% url 'portfolio:about' %}" class="text-link">
+                    More About Me <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="services-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">WHAT I DO</span>
+            <h2 class="section-title">My <span>Services</span></h2>
+            <p class="section-description">
+                Practical skills and creative solutions for digital needs.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for service in services %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="service-card">
+                        <div class="service-icon">
+                            {% if service.icon %}
+                                <i class="{{ service.icon }}"></i>
+                            {% else %}
+                                <i class="fas fa-laptop-code"></i>
+                            {% endif %}
+                        </div>
+
+                        <h3>{{ service.title }}</h3>
+                        <p>{{ service.description }}</p>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fas fa-layer-group"></i>
+                        <p>Services will be added soon.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<section class="projects-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">SELECTED WORK</span>
+            <h2 class="section-title">Featured <span>Projects</span></h2>
+            <p class="section-description">
+                A selection of projects that demonstrate my skills and learning.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            {% for project in featured_projects %}
+                <div class="col-md-6 col-lg-4">
+                    <article class="project-card">
+
+                        <a href="{{ project.get_absolute_url }}" class="project-image-link">
+                            {% if project.featured_image %}
+                                <img
+                                    src="{{ project.featured_image.url }}"
+                                    alt="{{ project.title }}"
+                                    class="project-card-image"
+                                >
+                            {% else %}
+                                <div class="project-image-placeholder">
+                                    <i class="fas fa-code"></i>
+                                </div>
+                            {% endif %}
+                        </a>
+
+                        <div class="project-card-content">
+                            <span class="project-category">{{ project.get_category_display }}</span>
+
+                            <h3>
+                                <a href="{{ project.get_absolute_url }}">
+                                    {{ project.title }}
+                                </a>
+                            </h3>
+
+                            <p>{{ project.short_description }}</p>
+
+                            <a href="{{ project.get_absolute_url }}" class="text-link">
+                                View Project <i class="fas fa-arrow-right ms-2"></i>
+                            </a>
+                        </div>
+
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fas fa-folder-open"></i>
+                        <p>Featured projects will appear here soon.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <div class="text-center mt-5">
+            <a href="{% url 'portfolio:projects' %}" class="btn btn-outline-primary secondary-action">
+                View All Projects <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="skills-section section-padding">
+    <div class="container">
+
+        <div class="section-heading">
+            <span class="section-label">MY EXPERTISE</span>
+            <h2 class="section-title">Skills & <span>Technologies</span></h2>
+            <p class="section-description">
+                Tools and skills I use to develop, design, and support digital solutions.
+            </p>
+        </div>
+
+        <div class="row g-3">
+            {% for skill in skills %}
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="skill-card">
+                        <h3>{{ skill.name }}</h3>
+                        <div class="skill-progress">
+                            <div
+                                class="skill-progress-bar"
+                                style="width: {{ skill.proficiency }}%;"
+                            ></div>
+                        </div>
+                        <small>{{ skill.proficiency }}% proficiency</small>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <div class="empty-state">
+                        <i class="fas fa-code"></i>
+                        <p>Skills will be added soon.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <span class="section-label">LET'S CONNECT</span>
+            <h2>Have an idea or opportunity?</h2>
+            <p>Let's connect and explore how technology can make it happen.</p>
+
+            <a href="{% url 'portfolio:contact' %}" class="btn btn-light primary-action">
+                Contact Me <i class="fas fa-arrow-right ms-2"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

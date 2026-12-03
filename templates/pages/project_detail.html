@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ project.title }} | CjTechx{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-label">PROJECT CASE STUDY</span>
+        <h1>{{ project.title }}</h1>
+        <p>{{ project.short_description }}</p>
+    </div>
+</section>
+
+<section class="project-detail-section section-padding">
+    <div class="container">
+
+        <div class="project-detail-image">
+            {% if project.featured_image %}
+                <img src="{{ project.featured_image.url }}" alt="{{ project.title }}">
+            {% else %}
+                <div class="project-image-placeholder">
+                    <i class="fas fa-laptop-code"></i>
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="row g-5 mt-2">
+
+            <div class="col-lg-8">
+
+                <div class="detail-content-block">
+                    <span class="section-label">OVERVIEW</span>
+                    <h2>About This Project</h2>
+                    <div>{{ project.description|linebreaks }}</div>
+                </div>
+
+                {% if project.challenge %}
+                    <div class="detail-content-block">
+                        <span class="section-label">THE CHALLENGE</span>
+                        <h2>Problem</h2>
+                        <div>{{ project.challenge|linebreaks }}</div>
+                    </div>
+                {% endif %}
+
+                {% if project.solution %}
+                    <div class="detail-content-block">
+                        <span class="section-label">THE SOLUTION</span>
+                        <h2>Approach</h2>
+                        <div>{{ project.solution|linebreaks }}</div>
+                    </div>
+                {% endif %}
+
+                {% if project.outcome %}
+                    <div class="detail-content-block">
+                        <span class="section-label">THE RESULT</span>
+                        <h2>Outcome</h2>
+                        <div>{{ project.outcome|linebreaks }}</div>
+                    </div>
+                {% endif %}
+{% with project.images.all as project_images %}
+    {% if project_images %}
+        <div class="detail-content-block">
+            <span class="section-label">GALLERY</span>
+            <h2>Project Screenshots</h2>
+
+            <div class="row g-3">
+                {% for image in project_images %}
+                    <div class="col-md-6">
+                        <figure class="project-gallery-item">
+                            <img
+                                src="{{ image.image.url }}"
+                                alt="{{ image.caption|default:project.title }}"
+                            >
+                            {% if image.caption %}
+                                <figcaption>{{ image.caption }}</figcaption>
+                            {% endif %}
+                        </figure>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    {% endif %}
+{% endwith %}
+
+            </div>
+
+            <div class="col-lg-4">
+                <aside class="project-info-card">
+
+                    <h3>Project Information</h3>
+
+                    <div class="project-info-item">
+                        <span>Category</span>
+                        <strong>{{ project.get_category_display }}</strong>
+                    </div>
+
+                    <div class="project-info-item">
+                        <span>Published</span>
+                        <strong>{{ project.created_at|date:"F Y" }}</strong>
+                    </div>
+
+                    {% if project.technologies %}
+                        <div class="project-info-item">
+                            <span>Technologies</span>
+                            <p>{{ project.technologies|linebreaksbr }}</p>
+                        </div>
+                    {% endif %}
+
+                    <div class="project-info-actions">
+                        {% if project.live_url %}
+                            <a href="{{ project.live_url }}" target="_blank" rel="noopener" class="btn btn-primary w-100">
+                                View Live Project <i class="fas fa-external-link-alt ms-2"></i>
+                            </a>
+                        {% endif %}
+
+                        {% if project.github_url %}
+                            <a href="{{ project.github_url }}" target="_blank" rel="noopener" class="btn btn-outline-secondary w-100">
+                                <i class="fab fa-github me-2"></i> View Source Code
+                            </a>
+                        {% endif %}
+                    </div>
+
+                </aside>
+            </div>
+
+        </div>
+
+        <div class="mt-5">
+            <a href="{% url 'portfolio:projects' %}" class="text-link">
+                <i class="fas fa-arrow-left me-2"></i> Back to Projects
+            </a>
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

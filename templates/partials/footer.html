@@ -1,0 +1,57 @@
+
+<footer class="main-footer">
+    <div class="container">
+
+        <div class="row gy-4">
+
+            <div class="col-lg-5">
+                <a href="{% url 'portfolio:home' %}" class="footer-brand">
+                    CjTechx<span>.</span>
+                </a>
+
+                <p class="footer-description">
+                    Creating digital experiences through technology,
+                    creativity, and continuous learning.
+                </p>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <h6 class="footer-heading">Quick Links</h6>
+
+                <ul class="footer-links">
+                    <li><a href="{% url 'portfolio:home' %}">Home</a></li>
+                    <li><a href="{% url 'portfolio:about' %}">About</a></li>
+                    <li><a href="{% url 'portfolio:projects' %}">Projects</a></li>
+                    <li><a href="{% url 'portfolio:contact' %}">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="col-lg-4 col-md-6">
+                <h6 class="footer-heading">Get In Touch</h6>
+
+                <p class="footer-description">
+                    Have a project, opportunity, or question?
+                    Feel free to contact me.
+                </p>
+
+                <a href="{% url 'portfolio:contact' %}" class="footer-contact-link">
+                    Contact Me <i class="fas fa-arrow-right ms-1"></i>
+                </a>
+            </div>
+
+        </div>
+
+        <hr class="footer-divider">
+
+        <div class="footer-bottom">
+            <p>
+                &copy; {% now "Y" %} CjTechx. All rights reserved.
+            </p>
+
+            <p>
+                Designed and developed by Chrisjun S. Sabote.
+            </p>
+        </div>
+
+    </div>
+</footer>

@@ -1,0 +1,158 @@
+
+{% extends "base.html" %}
+{% block meta_description %}Contact Chrisjun S. Sabote for web development, technical support, collaboration, and professional inquiries through CjTechx.{% endblock %}
+{% block og_title %}Contact Me | CjTechx{% endblock %}
+{% block title %}Contact | CjTechx{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-label">GET IN TOUCH</span>
+        <h1>Let's <span>Connect</span></h1>
+        <p>Have a question, project idea, or professional opportunity? Send me a message.</p>
+    </div>
+</section>
+
+<section class="contact-section section-padding">
+    <div class="container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-5">
+                <div class="contact-information">
+                    <span class="section-label">CONTACT INFORMATION</span>
+                    <h2>Let's start a conversation.</h2>
+
+                    <p>
+                        I'm open to discussing projects, collaboration,
+                        technical opportunities, and professional connections.
+                    </p>
+
+                    {% if profile and profile.email %}
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <small>Email</small>
+                                <a href="mailto:{{ profile.email }}">{{ profile.email }}</a>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if profile and profile.location %}
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <small>Location</small>
+                                <span>{{ profile.location }}</span>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if profile and profile.github_url %}
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fab fa-github"></i>
+                            </div>
+                            <div>
+                                <small>GitHub</small>
+                                <a href="{{ profile.github_url }}" target="_blank" rel="noopener">
+                                    Visit GitHub Profile
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+
+                    {% if profile and profile.linkedin_url %}
+                        <div class="contact-info-item">
+                            <div class="contact-info-icon">
+                                <i class="fab fa-linkedin-in"></i>
+                            </div>
+                            <div>
+                                <small>LinkedIn</small>
+                                <a href="{{ profile.linkedin_url }}" target="_blank" rel="noopener">
+                                    Visit LinkedIn Profile
+                                </a>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+
+                    <h2>Send Me a Message</h2>
+                    <p>Fill out the form below. I'll get back to you as soon as possible.</p>
+
+                    <form method="post" novalidate>
+                        {% csrf_token %}
+
+                        <div class="mb-3">
+                            <label for="{{ form.name.id_for_label }}" class="form-label">
+                                Full Name
+                            </label>
+                            {{ form.name }}
+
+                            {% for error in form.name.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.email.id_for_label }}" class="form-label">
+                                Email Address
+                            </label>
+                            {{ form.email }}
+
+                            {% for error in form.email.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="{{ form.subject.id_for_label }}" class="form-label">
+                                Subject
+                            </label>
+                            {{ form.subject }}
+
+                            {% for error in form.subject.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="{{ form.message.id_for_label }}" class="form-label">
+                                Your Message
+                            </label>
+                            {{ form.message }}
+
+                            {% for error in form.message.errors %}
+                                <div class="field-error">{{ error }}</div>
+                            {% endfor %}
+                        </div>
+
+                        {% if form.non_field_errors %}
+                            <div class="alert alert-danger">
+                                {{ form.non_field_errors }}
+                            </div>
+                        {% endif %}
+
+                        <button type="submit" class="btn btn-primary primary-action w-100">
+                            Send Message <i class="fas fa-paper-plane ms-2"></i>
+                        </button>
+
+                    </form>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
